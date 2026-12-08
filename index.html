@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Dinesh Kumar V</title>
+
+<style>
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  min-height:100vh;
+  padding:25px 12px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow-x:hidden;
+  background:radial-gradient(circle,#493a24,#100e09);
+  color:#ead9b5;
+  font-family:Georgia,serif;
+}
+
+.invitation {
+  position:relative;
+  z-index:2;
+  width:100%;
+  max-width:580px;
+  padding:45px 25px;
+  text-align:center;
+  background:linear-gradient(145deg,#30291d,#15120c);
+  border:2px solid #b99a62;
+  outline:1px solid #b99a62;
+  outline-offset:6px;
+  box-shadow:0 0 50px #000;
+}
+
+.top {
+  color:#c8ad79;
+  letter-spacing:4px;
+  font-size:11px;
+}
+
+h1 {
+  font-size:clamp(38px,8vw,58px);
+  font-weight:normal;
+  line-height:1.2;
+}
+
+.gold {
+  color:#d6b77b;
+  font-style:italic;
+}
+
+.name {
+  color:#e5cc99;
+  font-size:clamp(27px,7vw,42px);
+  font-style:italic;
+}
+
+.line {
+  width:85px;
+  height:1px;
+  background:#c5a46b;
+  margin:25px auto;
+}
+
+.message {
+  font-size:16px;
+  line-height:1.9;
+  color:#eee1ca;
+}
+
+.date {
+  color:#c8ad79;
+  letter-spacing:3px;
+  font-size:13px;
+}
+
+.signature {
+  color:#d6b77b;
+  font-size:27px;
+  font-style:italic;
+}
+
+button {
+  margin-top:25px;
+  padding:15px 25px;
+  border:1px solid #d6b77b;
+  background:#c5a46b;
+  color:#17140e;
+  font-family:Georgia,serif;
+  font-size:14px;
+  letter-spacing:2px;
+  cursor:pointer;
+}
+
+#surprise {
+  display:none;
+  animation:show 1.5s ease;
+}
+
+.heart {
+  position:fixed;
+  top:-35px;
+  color:#dfc18a;
+  z-index:1;
+  pointer-events:none;
+  animation:fall linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform:translateY(110vh) rotate(360deg);
+    opacity:0;
+  }
+}
+
+@keyframes show {
+  from {opacity:0;transform:scale(.7)}
+  to {opacity:1;transform:scale(1)}
+}
+</style>
+</head>
+
+<body>
+
+<div class="invitation">
+
+  <div class="top">
+    ✦ A BEAUTIFUL DAY TO CELEBRATE ✦
+  </div>
+
+  <div class="line"></div>
+
+  <div class="top">
+    YOU ARE CORDIALLY INVITED
+  </div>
+
+  <h1>
+    Happy<br>
+    <span class="gold">Birthday</span>
+  </h1>
+
+  <div class="name">
+    Dinesh Kumar V
+  </div>
+
+  <div class="line"></div>
+
+  <div class="date">
+    09 • 12 • 1996
+  </div>
+
+  <div class="line"></div>
+
+  <p class="message">
+    To my dearest brother ❤️<br><br>
+
+    You are not just my brother,
+    you are my happiness, my strength
+    and my forever friend.<br><br>
+
+    May your life always shine with
+    happiness, success, good health
+    and endless blessings.<br><br>
+
+    May every dream come true.
+    Keep smiling and shining like a king! 👑
+  </p>
+
+  <div class="line"></div>
+
+  <button onclick="openGift()" id="giftButton">
+    OPEN YOUR BIRTHDAY SURPRISE ♥
+  </button>
+
+  <div id="surprise">
+
+    <div class="line"></div>
+
+    <h1 class="gold">
+      Happy Birthday!
+    </h1>
+
+    <p class="message">
+      You deserve the best in life.
+      May your journey always be beautiful.
+      <br><br>
+      Forever proud to call you my brother! ❤️
+    </p>
+
+    <div class="line"></div>
+
+    <div class="top">
+      WITH LOVE, ALWAYS
+    </div>
+
+    <div class="signature">
+      From Your Brother
+    </div>
+
+    <h1 style="font-size:35px">
+      DHILIP.V ❤️
+    </h1>
+
+  </div>
+
+  <div class="line"></div>
+
+  <div class="top">
+    FAMILY • LOVE • FOREVER
+  </div>
+
+</div>
+
+<script>
+function createHeart() {
+  const heart = document.createElement("div");
+
+  heart.className = "heart";
+  heart.innerHTML = Math.random() > 0.5 ? "♥" : "♡";
+
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (14 + Math.random() * 20) + "px";
+  heart.style.animationDuration = (4 + Math.random() * 6) + "s";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 10000);
+}
+
+setInterval(createHeart, 250);
+
+function openGift() {
+  document.getElementById("surprise").style.display = "block";
+  document.getElementById("giftButton").style.display = "none";
+
+  for(let i = 0; i < 50; i++) {
+    setTimeout(createHeart, i * 70);
+  }
+}
+</script>
+
+</body>
+</html>s
